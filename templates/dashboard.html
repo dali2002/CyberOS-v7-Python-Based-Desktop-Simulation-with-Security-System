@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <script>
+        async function loadLogs() {
+            const res = await fetch('/api/logs');
+            const data = await res.json();
+
+            let table = "<tr><th>Time</th><th>IP</th><th>User</th><th>Risk</th><th>Status</th></tr>";
+
+            data.forEach(log => {
+                table += `<tr>
+                    <td>${log.time}</td>
+                    <td>${log.ip}</td>
+                    <td>${log.user}</td>
+                    <td>${log.risk}</td>
+                    <td>${log.status}</td>
+                </tr>`;
+            });
+
+            document.getElementById("logs").innerHTML = table;
+        }
+
+        setInterval(loadLogs, 2000);
+        window.onload = loadLogs;
+    </script>
+</head>
+<body>
+    <h2>Security Dashboard</h2>
+    <table border="1" id="logs"></table>
+</body>
+</html>
